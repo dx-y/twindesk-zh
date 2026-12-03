@@ -3,13 +3,13 @@
   Apply the Simplified Chinese layer to an upstream source tree:
     1) copy i18n\zh-extra.js to shared\lang, web\lang and android\app\src\main\assets\web
     2) apply patches\<tag>-zh-CN.patch (in-code English literals + catalog fallback chain)
-  Usage: .\scripts\apply-zh.ps1 -Tag v3.2.1 [-Src <source dir>]
+  Usage: .\scripts\apply-zh.ps1 -Tag v3.3.1 [-Src <source dir>]
   If a newer upstream release changed the same lines, git apply reports a conflict and
   patches\<newtag>-zh-CN.patch has to be regenerated.
 #>
 [CmdletBinding()]
 param(
-  [string]$Tag = 'v3.2.1',
+  [string]$Tag = 'v3.3.1',
   [string]$Src = ''
 )
 

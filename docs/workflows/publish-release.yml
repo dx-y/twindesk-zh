@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 发行版标签（如 v3.2.1-zh）
+        description: 发行版标签（如 v3.3.1-zh）
         required: true
       build_run_id:
         description: build-windows-zh 的运行 ID

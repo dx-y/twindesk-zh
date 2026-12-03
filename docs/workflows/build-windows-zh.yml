@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       upstream_tag:
-        description: 上游 tag（如 v3.2.1）
+        description: 上游 tag（如 v3.3.1）
         required: true
-        default: v3.2.1
+        default: v3.3.1
 
 permissions:
   contents: read

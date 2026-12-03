@@ -1,9 +1,11 @@
 project=TwinDesk 简体中文增强版
-upstream=InukaAsith/TwinDesk v3.2.1
+upstream=InukaAsith/TwinDesk v3.3.1
+upstream_commit=b0c41da
 upstream_license=GPL-3.0
-patch=patches/v3.2.1-zh-CN.patch
+patch=patches/v3.3.1-zh-CN.patch
 extra_catalog=i18n/zh-extra.js
-installer=TwinDesk-Setup-3.2.1-zh-CN.exe
-installer_bytes=133568760
-installer_sha256=97FBD0872BCD416AE85A307B654D8848003941319EFDF862D01BAE30AA9D9CD2
-built_on=2026-11-21
+extra_keys=1088
+installer=TwinDesk-Setup-3.3.1-zh-CN.exe
+installer_bytes=122880308
+installer_sha256=9D0D18D937C4AB4C019F2248FDF7E4E6DC97700D50BAF5BED515C9DE50B57C89
+built_on=2026-12-03
