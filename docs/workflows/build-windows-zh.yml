@@ -1,6 +1,6 @@
 name: build-windows-zh
 
-# 手动触发：拉上游源码 -> 打中文补丁 -> 构建 NSIS 安装包 -> 上传 Artifact
+# 手动触发：拉上游源码 -> 布词表并打中文补丁 -> 构建 NSIS 安装包 -> 上传 Artifact
 on:
   workflow_dispatch:
     inputs:
@@ -8,6 +8,14 @@ on:
         description: 上游 tag（如 v3.3.1）
         required: true
         default: v3.3.1
+      edition:
+        description: 版本（standard / professional）
+        required: true
+        default: standard
+        type: choice
+        options:
+          - standard
+          - professional
 
 permissions:
   contents: read
@@ -28,11 +36,11 @@ jobs:
 
       - name: Build installer
         shell: pwsh
-        run: ./scripts/build-windows.ps1 -NpmRegistry https://registry.npmjs.org -ElectronMirror https://github.com/electron/electron/releases/download/v
+        run: ./scripts/build-windows.ps1 -Edition ${{ inputs.edition }} -NpmRegistry https://registry.npmjs.org -ElectronMirror https://github.com/electron/electron/releases/download/v
 
       - uses: actions/upload-artifact@v4
         with:
-          name: twindesk-zh-installer
-          path: build/src/TwinDesk-*/windows/dist/TwinDesk-Setup-*-zh-CN.exe
+          name: twindesk-zh-installer-${{ inputs.edition }}
+          path: build/src/TwinDesk-*/windows/dist/TwinDesk-*-Setup-*-zh-CN.exe
           if-no-files-found: error
           retention-days: 14

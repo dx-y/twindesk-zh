@@ -39,7 +39,10 @@ const en = i18n.create('en');
 // Values that are meant to stay in Latin script: product names, protocol names, key names, units.
 const KEEP = new Set([
   'AirPlay', 'AirPlay · {name}', 'Esc', 'esc', 'TwinDesk', 'TwinDesk Web', 'TwinDesk {version}', 'Windows',
-  'App IDs', 'the Mac'
+  'App IDs', 'the Mac',
+  'Tailscale', 'Wi-Fi', 'macOS', 'OBS Studio', 'Windows Hello', 'PlayStation (DualShock 4)',
+  'TwinDesk Drive', 'TwinDesk Extend', 'TwinDesk Helper', 'Command', 'Option', 'Shift',
+  '60 fps', '{value} Mb/s', '{level}%{charging}', '{error} {hint}', '{folder} · {description}'
 ]);
 
 // Chinese, or Chinese punctuation only (e.g. "Apple ID：{account}") counts as localized.
