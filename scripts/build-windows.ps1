@@ -28,7 +28,7 @@ if (-not $Src) {
 }
 
 $win = Join-Path $Src 'windows'
-$ver = (Get-Content (Join-Path $win 'package.json') -Raw | ConvertFrom-Json).version
+$ver = (Get-Content (Join-Path $win 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version
 Write-Host "Source: $Src  version: $ver  edition: $Edition"
 
 $env:ELECTRON_MIRROR     = $ElectronMirror

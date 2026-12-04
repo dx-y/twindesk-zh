@@ -1,7 +1,7 @@
 #requires -Version 5.1
 <#
   Download the upstream TwinDesk source for a given tag and unpack it to build\src\<TwinDesk-ver>.
-  Usage: .\scripts\fetch-upstream.ps1 -Tag v3.3.1
+  Usage: .\scripts\fetch-upstream.ps1 -Tag v3.3.3
   Direct github.com access is often blocked from mainland China, so mirror prefixes are tried
   first and gh api (api.github.com) is the last resort.
 #>
