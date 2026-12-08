@@ -8,20 +8,20 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 基准 | 上游 InukaAsith/TwinDesk v3.3.3（86baa29） |
-| 补丁 | `patches/v3.3.3-zh-CN.patch`：49 个文件，+225 / -173（写死英文改为中文 + 词表回退链 + 专业版编译修正） |
+| 基准 | 上游 InukaAsith/TwinDesk v3.3.4（d3843549） |
+| 补丁 | `patches/v3.3.4-zh-CN.patch`：49 个文件，+225 / -173（写死英文改为中文 + 词表回退链 + 专业版编译修正） |
 | 补充词表 | `i18n/zh-extra.js`：1350 键 |
-| 标准版安装包 | `TwinDesk-Setup-3.3.3-zh-CN.exe`：126,045,870 字节（约 120.21 MB） |
-| 标准版 SHA-256 | `9459E5917CB869CDF2402787F8D32A7DAE6B66A4CCAB0DD4D3749F0B8C01E0FE` |
-| 专业版安装包 | `TwinDesk-FullKVM-Setup-3.3.3-zh-CN.exe`：126,295,621 字节（约 120.44 MB） |
-| 专业版 SHA-256 | `F642AEDE5088D72A7B9F51997A537DBC3F9A21B91969572F5411134DF7600375` |
+| 标准版安装包 | `TwinDesk-Setup-3.3.4-zh-CN.exe`：126,182,040 字节（约 120.34 MB） |
+| 标准版 SHA-256 | `0DD7A83B63B66C40F068B410E84EAEEA53AB635358312C8D5973AE690ACF1852` |
+| 专业版安装包 | `TwinDesk-FullKVM-Setup-3.3.4-zh-CN.exe`：126,434,571 字节（约 120.58 MB） |
+| 专业版 SHA-256 | `F645E3C6491E392418F6D1FE3ADB68E329704EFFD9BF62E826478D034D0F365D` |
 | 构建 | Electron 44.10.1，NSIS perMachine，未签名 |
 
 ## 改动范围
 
 | 位置 | 内容 |
 | --- | --- |
-| `shared/lang/` | 不修改上游自带词表（3.3.3 共 2808 条） |
+| `shared/lang/` | 不修改上游自带词表（3.3.4 共 2823 条） |
 | `patches/` | 49 个源码文件里写死的英文字面量改为中文，并接入补充词表回退链；专业版需要 `windows/fullkvm/build.cmd` 的 MSVC `/utf-8` 修正 |
 | `i18n/zh-extra.js` | `tr()` 用过但官方词表没收录的键，逐条译出 1350 条 |
 
@@ -41,6 +41,14 @@
 
 两版都免费开源、无账号、无付费墙；Windows 另有便携版与 Microsoft Store 版，均为标准版。
 
+## 3.3.4 版说明
+
+- 上游 v3.3.3 → v3.3.4 共 53 个提交、184 个文件变动，主要内容为 Mesh 模式重做、重做的 File Shelf、TwinDesk TV，以及各平台配套修复。
+- 上游新增希伯来语（he）词表与 RTL 支持：`shared/i18n.js` 增加 `RTL` / `isRtl` / `resolveLanguage('he')`，`shared/lang/pick.js`、`web/lang/pick.js`、`web/app.js` 与各平台 i18n 适配层都追加了 he。旧补丁中有 7 个文件正因这层改动与版本号变更而无法直接套用（`android/.../web/remote.js`、`android/.../web/viewer.js`、`shared/i18n.js`、`shared/lang/pick.js`、`web/app.js`、`web/lang/pick.js`、`windows/package.json`），本轮按 3.3.4 源码逐处重做，并保留上游新增的 RTL 与 he 分支。
+- 官方 `zh-CN.js` 由 2808 条增至 2823 条，新增 15 条译文覆盖 Mesh 模式、File Shelf、TwinDesk Professional 等新功能；这部分由上游维护，补丁不重复处理。
+- 全量扫描 3.3.3 与 3.3.4 源码中绕过词表写死的英文字面量，两边未覆盖集合一致，本轮没有新增需要补译的写死文案，补充词表仍为 1350 键。
+- `windows/package.json` 上游已改为单行 JSON，本轮只替换描述文字，版本号跟随上游 3.3.4。
+
 ## 3.3.3 版说明
 
 - 上游 3.3.1 → 3.3.3 共 16 个提交、73 个文件变动（+1535 / -347），主要内容为新版 Mesh 模式、重做的 File Shelf、TwinDesk TV，以及 Windows 手机盘符静默挂载、照片查看器与 Photos 复制、桌面复制快捷键等修复。
@@ -57,14 +65,15 @@
 
 | 产物 | 说明 |
 | --- | --- |
-| `TwinDesk-Setup-3.3.3-zh-CN.exe` | Windows x64 标准版（NSIS，perMachine，需管理员权限） |
-| `TwinDesk-FullKVM-Setup-3.3.3-zh-CN.exe` | Windows x64 专业版，含登录与 UAC、生物识别解锁、网格管理器 |
+| `TwinDesk-Setup-3.3.4-zh-CN.exe` | Windows x64 标准版（NSIS，perMachine，需管理员权限） |
+| `TwinDesk-FullKVM-Setup-3.3.4-zh-CN.exe` | Windows x64 专业版，含登录与 UAC、生物识别解锁、网格管理器 |
 
 ## 目录结构
 
 ```
 i18n/zh-extra.js              中文补充词表（单一源，构建时复制成三份）
-patches/v3.3.3-zh-CN.patch    当前版本补丁（写死文案 + 词表回退链 + 专业版编译修正）
+patches/v3.3.4-zh-CN.patch    当前版本补丁（写死文案 + 词表回退链 + 专业版编译修正）
+patches/v3.3.3-zh-CN.patch    上一版补丁，留档可查
 patches/v3.3.1-zh-CN.patch    上一版补丁，留档可查
 scripts/fetch-upstream.ps1    下载上游指定 tag 源码
 scripts/apply-zh.ps1          布置词表 + 应用补丁 + 校验
@@ -77,15 +86,15 @@ docs/                         汉化说明、校验报告与可选的云端构�
 
 ```powershell
 # 1. 拉源码
-.\scripts\fetch-upstream.ps1 -Tag v3.3.3
+.\scripts\fetch-upstream.ps1 -Tag v3.3.4
 # 2. 布词表并打补丁（上游改动了同一处代码会在此报冲突，需要重新出补丁）
-.\scripts\apply-zh.ps1 -Tag v3.3.3
+.\scripts\apply-zh.ps1 -Tag v3.3.4
 # 3. 构建标准版（本机无 Windows SDK 时加 -SkipHelper，复用上游预编译 helper）
 .\scripts\build-windows.ps1 -SkipHelper
 # 4. 构建专业版（需要 Windows SDK 与 MSVC C++ 工具链，不能加 -SkipHelper）
 .\scripts\build-windows.ps1 -Edition professional
 # 5. 词表回归，退出码非 0 说明有键掉回英文
-node scripts/verify-zh.js build/src/TwinDesk-3.3.3
+node scripts/verify-zh.js build/src/TwinDesk-3.3.4
 ```
 
 当前回归结果：1350 键中 1324 条输出中文，26 条按约定保留拉丁（`60 fps`、`AirPlay`、`AirPlay · {name}`、`App IDs`、`Command`、`Esc`、`OBS Studio`、`Option`、`PlayStation (DualShock 4)`、`Shift`、`Tailscale`、`TwinDesk`、`TwinDesk Drive`、`TwinDesk Extend`、`TwinDesk Helper`、`TwinDesk Web`、`TwinDesk {version}`、`Wi-Fi`、`Windows`、`Windows Hello`、`esc`、`macOS`、`{error} {hint}`、`{folder} · {description}`、`{level}%{charging}`、`{value} Mb/s`），漏译 0 条，英文环境输出不变。
